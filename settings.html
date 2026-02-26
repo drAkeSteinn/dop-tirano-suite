@@ -1,0 +1,467 @@
+<div class="sfxtrig-root">
+  <div class="inline-drawer dop-drawer" id="dop_suite_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>dOp - Tirano - Suite</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+  <div class="inline-drawer dop-drawer" id="dop_general_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>General</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+<div class="sfxtrig-row">
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_enabled">
+          <span>Enabled</span>
+        </label>
+        <button class="menu_button" id="sfxtrig_unlock_audio" title="Browsers may block audio until you interact. Click once to unlock.">Unlock Audio</button>
+      </div>
+
+      <div class="sfxtrig-grid">
+        <label>
+          Scan mode
+          <select id="sfxtrig_scan_mode" class="text_pole">
+            <option value="pipes">Only |tokens| (recommended)</option>
+            <option value="pipes+text">|tokens| + full message words</option>
+          </select>
+        </label>
+
+
+        <label>
+          Tag start
+          <input id="sfxtrig_tag_start" class="text_pole" maxlength="3" placeholder="|">
+        </label>
+
+        <label>
+          Tag end
+          <input id="sfxtrig_tag_end" class="text_pole" maxlength="3" placeholder="|">
+        </label>
+
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_realtime_enabled">
+          <span>Realtime (streaming)</span>
+        </label>
+
+        <label>
+          Realtime debounce (ms)
+          <input id="sfxtrig_realtime_debounce" type="number" min="30" step="10" class="text_pole">
+        </label>
+
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_fuzzy_enabled">
+          <span>Fuzzy matching</span>
+        </label>
+
+        
+    <div class="range-block">
+      <div class="range-block-title justifyLeft">
+        <small>Fuzzy threshold: <span id="sfxtrig_fuzzy_threshold_val"></span></small>
+      </div>
+      <div class="range-block-range-and-counter">
+        <div class="range-block-range">
+          <input id="sfxtrig_fuzzy_threshold" type="range" min="0" max="1" step="0.01">
+        </div>
+        <div class="range-block-counter">
+          <input type="number" class="text_pole margin0" min="0" max="1" step="0.01" data-for="sfxtrig_fuzzy_threshold" id="sfxtrig_fuzzy_threshold_counter">
+        </div>
+      </div>
+    </div>
+
+
+        
+    <div class="range-block">
+      <div class="range-block-title justifyLeft">
+        <small>Global volume: <span id="sfxtrig_global_volume_val"></span></small>
+      </div>
+      <div class="range-block-range-and-counter">
+        <div class="range-block-range">
+          <input id="sfxtrig_global_volume" type="range" min="0" max="1" step="0.01">
+        </div>
+        <div class="range-block-counter">
+          <input type="number" class="text_pole margin0" min="0" max="1" step="0.01" data-for="sfxtrig_global_volume" id="sfxtrig_global_volume_counter">
+        </div>
+      </div>
+    </div>
+
+
+        <label>
+          Multi-sound mode
+          <select id="sfxtrig_multi_sound_mode" class="text_pole">
+            <option value="random">Random</option>
+            <option value="shuffle">Shuffle-cycle</option>
+          </select>
+        </label>
+
+        <label>
+          Max sounds per message
+          <input id="sfxtrig_max_sounds" class="text_pole" type="number" min="0" step="1">
+        </label>
+
+        <label>
+          Global cooldown (ms)
+          <input id="sfxtrig_global_cooldown" class="text_pole" type="number" min="0" step="50">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="inline-drawer dop-drawer" id="dop_keywords_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>Keyword triggers</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+<p class="sfxtrig-note">
+        Tip: Make your character (or your system prompt) output explicit tags like <code>|golpe|</code>, <code>|lluvia|</code> to trigger sounds reliably. Use the "Pipes only" checkbox to require |token| tags, or uncheck to allow plain words like glog.
+      </p>
+
+      <!-- Keyword trigger toolbar (SillyTavern-like) -->
+      <div class="sfxtrig-kw-toolbar flex-container flexNoGap alignitemscenter">
+        <i class="menu_button fa-solid fa-plus interactable" id="sfxtrig_add_keyword" title="Add keyword trigger" tabindex="0" role="button"></i>
+        <input class="text_pole flex1" id="sfxtrig_keyword_search" type="text" placeholder="Search..." autocomplete="off">
+        <i class="menu_button fa-solid fa-rotate-right interactable" id="sfxtrig_keyword_refresh" title="Refresh" tabindex="0" role="button"></i>
+      </div>
+
+      <div class="sfxtrig-row">
+        <button class="menu_button" id="sfxtrig_scan_sounds" title="Select the extension sounds folder and build the Sound Pack dropdown.">Scan sounds folder</button>
+        <button class="menu_button" id="sfxtrig_reload_packs" title="Reload the packaged sound packs list (sounds/packs.json).">Reload bundled packs</button>
+        <div class="sfxtrig-subnote" id="sfxtrig_packs_status"></div>
+      </div>
+
+      <div id="sfxtrig_keyword_list" class="sfxtrig-kw-list"></div>
+    </div>
+  </div>
+
+    <div class="inline-drawer dop-drawer" id="dop_background_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>Background triggers (scene)</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+      <p class="sfxtrig-note">
+        Packs work like Keyword Triggers: a pack activates when a <b>pack keyword</b> is found, and then selects a background when a <b>BG-key</b> inside that pack is found.
+        If the pack keyword appears but no BG-key matches, the current background is kept.
+      </p>
+
+      <div class="sfxtrig-grid">
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_bg_enabled">
+          <span>Enable background triggers</span>
+        </label>
+
+        <label>
+          Background global cooldown (ms)
+          <input id="sfxtrig_bg_global_cooldown" class="text_pole" type="number" min="0" step="50">
+        </label>
+      </div>
+
+      <div class="sfxtrig-row">
+        <div class="sfxtrig-subnote" id="sfxtrig_bg_index_status"></div>
+      </div>
+
+      <div class="sfxtrig-card-toolbar flex-container flexNoGap alignitemscenter">
+        <i id="sfxtrig_bg_create_pack" class="menu_button fa-solid fa-plus interactable" title="Create new pack" tabindex="0" role="button"></i>
+        <i id="sfxtrig_bg_expand_all" class="menu_button fa-solid fa-angles-down interactable" title="Expand all packs" tabindex="0" role="button"></i>
+        <i id="sfxtrig_bg_collapse_all" class="menu_button fa-solid fa-angles-up interactable" title="Collapse all packs" tabindex="0" role="button"></i>
+        <input class="text_pole flex1" id="sfxtrig_bg_search" type="text" placeholder="Search packs..." autocomplete="off">
+        <i class="menu_button fa-solid fa-rotate-right interactable" id="sfxtrig_bg_refresh" title="Refresh" tabindex="0" role="button"></i>
+        <i class="menu_button fa-solid fa-arrows-rotate interactable" id="sfxtrig_bg_sync" title="Sync (rescan BG folder)" tabindex="0" role="button"></i>
+        <i class="menu_button fa-solid fa-folder-open interactable" id="sfxtrig_bg_scan_picker" title="Pick BG root folder and scan subfolders as packs" tabindex="0" role="button"></i>
+      </div>
+
+      <div id="sfxtrig_bg_list" class="sfxtrig-card-list"></div>
+    </div>
+  </div>
+
+  <div class="inline-drawer dop-drawer" id="dop_custom_sprites_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>Custom sprite packs</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+      <p class="sfxtrig-note">
+        Works like Background Packs, but for a custom sprite layer. A pack activates when a <b>pack keyword</b> matches, then selects a sprite when <b>all Keys Sprite</b> for an item are present.
+      </p>
+
+      <div class="sfxtrig-grid">
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_spack_enabled">
+          <span>Enable custom sprite packs</span>
+        </label>
+
+        <label>
+          Sprite global cooldown (ms)
+          <input id="sfxtrig_spack_global_cooldown" class="text_pole" type="number" min="0" step="50">
+        </label>
+      </div>
+
+      <div class="sfxtrig-grid" style="grid-template-columns: 1fr; gap: 10px; margin-top: 6px;">
+        <div class="sfxtrig-lib-row">
+          <div class="sfxtrig-lib-label">Custom action</div>
+          <div class="sfxtrig-lib-controls flex-container flexNoGap alignitemscenter">
+            <select id="sfxtrig_spack_lib_action" class="text_pole flex1"></select>
+            <i id="sfxtrig_spack_lib_action_add" class="menu_button fa-solid fa-plus interactable" title="Add" tabindex="0" role="button"></i>
+            <i id="sfxtrig_spack_lib_action_rename" class="menu_button fa-solid fa-pen interactable" title="Rename" tabindex="0" role="button"></i>
+            <i id="sfxtrig_spack_lib_action_del" class="menu_button fa-solid fa-xmark interactable" title="Delete" tabindex="0" role="button"></i>
+          </div>
+        </div>
+
+        <div class="sfxtrig-lib-row">
+          <div class="sfxtrig-lib-label">Custom pose</div>
+          <div class="sfxtrig-lib-controls flex-container flexNoGap alignitemscenter">
+            <select id="sfxtrig_spack_lib_pose" class="text_pole flex1"></select>
+            <i id="sfxtrig_spack_lib_pose_add" class="menu_button fa-solid fa-plus interactable" title="Add" tabindex="0" role="button"></i>
+            <i id="sfxtrig_spack_lib_pose_rename" class="menu_button fa-solid fa-pen interactable" title="Rename" tabindex="0" role="button"></i>
+            <i id="sfxtrig_spack_lib_pose_del" class="menu_button fa-solid fa-xmark interactable" title="Delete" tabindex="0" role="button"></i>
+          </div>
+        </div>
+
+        <div class="sfxtrig-lib-row">
+          <div class="sfxtrig-lib-label">Custom clothes</div>
+          <div class="sfxtrig-lib-controls flex-container flexNoGap alignitemscenter">
+            <select id="sfxtrig_spack_lib_clothes" class="text_pole flex1"></select>
+            <i id="sfxtrig_spack_lib_clothes_add" class="menu_button fa-solid fa-plus interactable" title="Add" tabindex="0" role="button"></i>
+            <i id="sfxtrig_spack_lib_clothes_rename" class="menu_button fa-solid fa-pen interactable" title="Rename" tabindex="0" role="button"></i>
+            <i id="sfxtrig_spack_lib_clothes_del" class="menu_button fa-solid fa-xmark interactable" title="Delete" tabindex="0" role="button"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="sfxtrig-row">
+        <div class="sfxtrig-subnote" id="sfxtrig_spack_index_status"></div>
+      </div>
+
+      <div class="sfxtrig-card-toolbar flex-container flexNoGap alignitemscenter">
+        <i id="sfxtrig_spack_create_pack" class="menu_button fa-solid fa-plus interactable" title="Create new pack" tabindex="0" role="button"></i>
+        <i id="sfxtrig_spack_expand_all" class="menu_button fa-solid fa-angles-down interactable" title="Expand all packs" tabindex="0" role="button"></i>
+        <i id="sfxtrig_spack_collapse_all" class="menu_button fa-solid fa-angles-up interactable" title="Collapse all packs" tabindex="0" role="button"></i>
+        <input class="text_pole flex1" id="sfxtrig_spack_search" type="text" placeholder="Search packs..." autocomplete="off">
+        <i class="menu_button fa-solid fa-rotate-right interactable" id="sfxtrig_spack_refresh" title="Refresh" tabindex="0" role="button"></i>
+        <i class="menu_button fa-solid fa-arrows-rotate interactable" id="sfxtrig_spack_sync" title="Sync (rescan sprites folder)" tabindex="0" role="button"></i>
+        <i class="menu_button fa-solid fa-folder-open interactable" id="sfxtrig_spack_scan_picker" title="Pick sprites root folder and scan subfolders as packs" tabindex="0" role="button"></i>
+      </div>
+
+      <div id="sfxtrig_spack_list" class="sfxtrig-card-list"></div>
+    </div>
+  </div>
+  <div class="inline-drawer dop-drawer" id="dop_emotion_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>Emotion triggers</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+<div class="sfxtrig-grid">
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_emotion_enabled">
+          <span>Enable emotion sounds</span>
+        </label>
+
+        <label class="checkbox_label">
+          <input type="checkbox" id="sfxtrig_emotion_change_only">
+          <span>Only when emotion changes</span>
+        </label>
+
+        <label>
+          Emotion source
+          <select id="sfxtrig_emotion_source" class="text_pole">
+            <option value="sprite+tags">Sprite (DOM) + tags</option>
+            <option value="sprite">Sprite (DOM) only</option>
+            <option value="tags">Tags/text only</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Emotion trigger toolbar (SillyTavern-like) -->
+      <div class="sfxtrig-card-toolbar flex-container flexNoGap alignitemscenter">
+        <i class="menu_button fa-solid fa-plus interactable" id="sfxtrig_add_emotion" title="Add emotion trigger" tabindex="0" role="button"></i>
+          <i id="sfxtrig_em_expand_all" class="menu_button fa-solid fa-angles-down interactable" title="Expand all emotion triggers" tabindex="0" role="button"></i>
+          <i id="sfxtrig_em_collapse_all" class="menu_button fa-solid fa-angles-up interactable" title="Collapse all emotion triggers" tabindex="0" role="button"></i>
+        <input class="text_pole flex1" id="sfxtrig_emotion_search" type="text" placeholder="Search..." autocomplete="off">
+        <i class="menu_button fa-solid fa-rotate-right interactable" id="sfxtrig_emotion_refresh" title="Refresh" tabindex="0" role="button"></i>
+      </div>
+
+      <div id="sfxtrig_emotion_list" class="sfxtrig-card-list"></div>
+    </div>
+  </div>
+
+<div id="tts_settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+            <b>TTS WebUI Adapter</b>
+            <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+        </div>
+        <div class="inline-drawer-content" style="display: none;">
+            <div id="tts_status">
+            </div>
+            <span data-i18n="Select TTS Provider">Select TTS Provider</span>
+            <br>
+            <div class="tts_block">
+                <select id="tts_provider" class="flex1">
+                </select>
+                <input id="tts_refresh" class="menu_button" type="submit" value="Reload" />
+            </div>
+            <div>
+                <label class="checkbox_label" for="tts_enabled">
+                    <input type="checkbox" id="tts_enabled" name="tts_enabled">
+                    <small data-i18n="tts_enabled">Enabled</small>
+                </label>
+                <label class="checkbox_label" for="tts_narrate_user">
+                    <input type="checkbox" id="tts_narrate_user">
+                    <small data-i18n="Narrate user messages">Narrate user messages</small>
+                </label>
+                <label class="checkbox_label" for="tts_auto_generation">
+                    <input type="checkbox" id="tts_auto_generation">
+                    <small data-i18n="Auto Generation">Auto Generation</small>
+                </label>
+                <label class="checkbox_label" for="tts_periodic_auto_generation" data-i18n="[title]Requires auto generation to be enabled." title="Requires auto generation to be enabled.">
+                    <input type="checkbox" id="tts_periodic_auto_generation">
+                    <small data-i18n="Narrate by paragraphs (when streaming)">Narrate by paragraphs (when streaming)</small>
+                </label>
+                <label class="checkbox_label" for="tts_narrate_by_paragraphs">
+                    <input type="checkbox" id="tts_narrate_by_paragraphs">
+                    <small data-i18n="Narrate by paragraphs (when not streaming)">Narrate by paragraphs (when not streaming)</small>
+                </label>
+                <label class="checkbox_label" for="tts_narrate_quoted">
+                    <input type="checkbox" id="tts_narrate_quoted">
+                    <small data-i18n="Only narrate quotes">Only narrate "quotes"</small>
+                </label>
+                <label class="checkbox_label" for="tts_narrate_dialogues">
+                    <input type="checkbox" id="tts_narrate_dialogues">
+                    <small data-i18n="Ignore text, even quotes, inside asterisk">Ignore *text, even "quotes", inside asterisks*</small>
+                </label>
+                <label class="checkbox_label" for="tts_narrate_translated_only">
+                    <input type="checkbox" id="tts_narrate_translated_only">
+                    <small data-i18n="Narrate only the translated text">Narrate only the translated text</small>
+                </label>
+                <label class="checkbox_label" for="tts_skip_codeblocks">
+                    <input type="checkbox" id="tts_skip_codeblocks">
+                    <small data-i18n="Skip codeblocks">Skip codeblocks</small>
+                </label>
+                <label class="checkbox_label" for="tts_skip_tags">
+                    <input type="checkbox" id="tts_skip_tags">
+                    <small data-i18n="Skip tagged blocks">Skip &lt;tagged&gt; blocks</small>
+                </label>
+                <label class="checkbox_label" for="tts_pass_asterisks">
+                <input type="checkbox" id="tts_pass_asterisks">
+                <small data-i18n="Pass Asterisks to TTS Engine">Pass Asterisks to TTS Engine</small>
+                </label>
+            </div>
+            <div id="playback_rate_block" class="range-block">
+                <hr>
+                <div class="range-block-title justifyLeft">
+                    <small data-i18n="Audio Playback Speed">Audio Playback Speed</small>
+                </div>
+                <div class="range-block-range-and-counter">
+                    <div class="range-block-range">
+                        <input type="range" id="playback_rate" name="volume" min="0" max="3" step="0.05">
+                    </div>
+                    <div class="range-block-counter">
+                        <input type="number" min="0" max="3" step="0.05" data-for="playback_rate" id="playback_rate_counter">
+                    </div>
+                </div>
+            </div>
+            <div id="tts_voicemap_block">
+            </div>
+            <hr>
+            <form id="tts_provider_settings">
+            </form>
+            <div class="tts_buttons">
+                <input id="tts_voices" class="menu_button" type="submit" value="Available voices" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<hr>
+
+  <div class="inline-drawer dop-drawer" id="dop_autopilot_drawer">
+    <div class="inline-drawer-toggle inline-drawer-header inline-drawer-header-pointer">
+      <b>Auto Pilot</b>
+      <div class="inline-drawer-icon fa-solid down fa-circle-chevron-down"></div>
+    </div>
+    <div class="inline-drawer-content" style="display: none;">
+<p class="sfxtrig-note">
+  Generates and sends messages as if <em>you</em> wrote them, using your persona description. You can toggle Auto mode to keep the conversation going.
+</p>
+
+<div class="sfxtrig-row">
+  <label class="checkbox" style="display:inline-flex;align-items:center;gap:8px;">
+    <input type="checkbox" id="dop_autopilot_enabled">
+    Enabled
+  </label>
+  <span class="sfxtrig-pill">Status: <strong id="dop_autopilot_status">OFF</strong></span>
+</div>
+
+<div class="sfxtrig-grid2">
+  <div class="sfxtrig-card">
+    <div class="sfxtrig-card-h">Main Prompt</div>
+    <textarea id="dop_autopilot_persona" class="text_pole" rows="4" placeholder="Write your MAIN PROMPT (rules, style, boundaries, role, formatting, etc.)..."></textarea>
+    <div class="sfxtrig-note" style="margin-top:6px;">Tip: keep it short and actionable (tone, vocabulary, intent, boundaries).</div>
+  </div>
+
+  <div class="sfxtrig-card">
+    <div class="sfxtrig-card-h">Auto mode</div>
+    <div class="sfxtrig-row" style="align-items:center;">
+      <label class="checkbox" style="display:inline-flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="dop_autopilot_auto_toggle">
+        Auto Pilot (toggle)
+      </label>
+    </div>
+
+    
+    <div class="sfxtrig-row" style="margin-top:8px;gap:10px;align-items:flex-end;">
+      <div class="sfxtrig-col" style="flex:1;">
+        <div class="sfxtrig-card-h" style="font-size:0.95em;">Auto trigger mode</div>
+        <select id="dop_autopilot_trigger_mode" class="text_pole" style="width:100%;">
+          <option value="cooldown">Cooldown</option>
+          <option value="audio_end">After TTS+SFX queue ends</option>
+        </select>
+        <div class="sfxtrig-note" style="margin-top:6px;">Tip: use <strong>After TTS+SFX</strong> for a more lively back-and-forth that waits until audio playback finishes.</div>
+      </div>
+      <div class="sfxtrig-col" style="width:190px;">
+        <div class="sfxtrig-card-h" style="font-size:0.95em;">Context (last messages)</div>
+        <input id="dop_autopilot_history_count" class="text_pole" type="number" min="2" max="50" value="10" style="width:100%;">
+        <div class="sfxtrig-note" style="margin-top:6px;">Includes both USER + CHARACTER.</div>
+      </div>
+    </div>
+
+<div class="sfxtrig-row" style="margin-top:8px;">
+      <div class="sfxtrig-col">
+        <div class="sfxtrig-card-h" style="font-size:0.95em;">Cooldown</div>
+        <input id="dop_autopilot_cooldown" type="range" min="0" max="20" step="0.5" value="2.0">
+        <div class="sfxtrig-note">Wait <strong id="dop_autopilot_cooldown_value">2.0s</strong> after the character finishes before sending.</div>
+      </div>
+    </div>
+
+    <div class="sfxtrig-row" style="margin-top:10px;gap:10px;">
+      <button class="menu_button" id="dop_autopilot_generate_once">Generate &amp; Send (once)</button>
+    </div>
+
+    <div class="sfxtrig-note" style="margin-top:10px;">
+      A robot button will appear near the Send button. Click to enable Auto Pilot and send one message; click again to stop.
+    </div>
+  </div>
+</div>
+<hr>
+
+      <h4 class="sfxtrig-h">Backup</h4>
+      <div class="sfxtrig-row">
+        <button class="menu_button" id="sfxtrig_export">Export (copy JSON)</button>
+        <label class="menu_button" style="display:inline-flex;align-items:center;gap:8px;">
+          Import JSON
+          <input id="sfxtrig_import" type="file" accept="application/json" style="display:none;">
+        </label>
+      </div>
+
+      <p class="sfxtrig-note">
+        Audio sources: put files in <code>sounds/</code> and reference like <code>sounds/my_sound.mp3</code> OR use the inline audio importer (stores base64 in settings).
+      </p>
+    </div>
+  </div>
+    </div>
+  </div>
+</div>

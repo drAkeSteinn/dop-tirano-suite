@@ -1,0 +1,13 @@
+{
+  "display_name": "DOP Tirano Suite",
+  "author": "drAke + ChatGPT",
+  "version": "0.12.2",
+  "description": "HUD triggers, SFX dictionary, Background Packs (with overlay + saved sprite placement), and Custom Sprite Packs for SillyTavern.",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "dependencies": [],
+  "js": "index.js",
+  "css": "style.css",
+  "auto_update": false
+}

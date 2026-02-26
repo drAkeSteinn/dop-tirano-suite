@@ -1,0 +1,848 @@
+/*
+  SFX Triggers UI
+  - Uses SillyTavern theme variables and built-in classes.
+  - Avoids hardcoded colors so it looks good across themes.
+*/
+
+.sfxtrig-root {
+  width: 100%;
+}
+
+.sfxtrig-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.sfxtrig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.sfxtrig-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sfxtrig-grid .text_pole,
+.sfxtrig-grid .sfxtrig-input {
+  min-height: 32px;
+}
+
+.sfxtrig-h {
+  margin: 10px 0 6px;
+}
+
+.sfxtrig-note {
+  margin: 6px 0 10px;
+  opacity: 0.92;
+}
+
+.sfxtrig-note code,
+.sfxtrig-subnote code {
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--SmartThemeBorderColor);
+  background: var(--black30a);
+}
+
+.sfxtrig-input,
+.sfxtrig-input-file {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sfxtrig-input-file {
+  padding: 6px;
+}
+
+.sfxtrig-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--SmartThemeBorderColor);
+  border-radius: 10px;
+  background: var(--black30a);
+}
+
+.sfxtrig-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sfxtrig-table th,
+.sfxtrig-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--SmartThemeBorderColor);
+  vertical-align: top;
+}
+
+.sfxtrig-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--black50a);
+}
+
+.sfxtrig-col-id {
+  white-space: nowrap;
+}
+
+.sfxtrig-actions {
+  white-space: nowrap;
+}
+
+.sfxtrig-subnote {
+  font-size: 0.85em;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.sfxtrig-pack-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 6px 0 0;
+  opacity: 0.95;
+}
+
+.sfxtrig-pack-meta small {
+  opacity: 0.8;
+}
+
+/* Shared card toolbar/list (Background/Sprite/Emotion/Keywords) */
+.sfxtrig-card-toolbar {
+  margin: 8px 0 10px;
+  gap: 8px;
+}
+
+.sfxtrig-card-toolbar .menu_button {
+  min-width: 34px;
+}
+
+.sfxtrig-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Keyword triggers: SillyTavern-like cards */
+.sfxtrig-kw-toolbar {
+  margin: 8px 0 10px;
+  gap: 8px;
+}
+
+.sfxtrig-kw-toolbar .menu_button {
+  min-width: 34px;
+}
+
+.sfxtrig-kw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Generic ST-like entry cards (background/sprite/emotion/keyword) */
+.sfxtrig-entry .inline-drawer-header {
+  align-items: center;
+}
+
+.sfxtrig-entry .text_pole {
+  min-height: 32px;
+}
+
+.sfxtrig-entry .sfxtrig-killSwitch {
+  cursor: pointer;
+}
+
+.sfxtrig-entry .sfxtrig-entry-id {
+  font-size: 0.8em;
+  opacity: 0.75;
+  margin-left: 8px;
+}
+
+.sfxtrig-entry .sfxtrig-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.sfxtrig-entry .sfxtrig-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sfxtrig-entry .sfxtrig-range input[type="range"] {
+  width: 100%;
+}
+
+.sfxtrig-entry .sfxtrig-range .sfxtrig-range-val {
+  min-width: 48px;
+  text-align: right;
+  opacity: 0.9;
+}
+
+/* Make the entry header controls feel like WI cards */
+.sfxtrig-kw-entry .inline-drawer-header {
+  align-items: center;
+}
+
+.sfxtrig-kw-entry .text_pole {
+  min-height: 32px;
+}
+
+.sfxtrig-kw-entry .sfxtrig-killSwitch {
+  cursor: pointer;
+}
+
+.sfxtrig-kw-entry .sfxtrig-entry-id {
+  font-size: 0.8em;
+  opacity: 0.75;
+  margin-left: 8px;
+}
+
+.sfxtrig-kw-entry .sfxtrig-kw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.sfxtrig-kw-entry .sfxtrig-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sfxtrig-kw-entry .sfxtrig-range input[type="range"] {
+  width: 100%;
+}
+
+.sfxtrig-kw-entry .sfxtrig-range .sfxtrig-range-val {
+  min-width: 48px;
+  text-align: right;
+  opacity: 0.9;
+}
+
+/* Generic entry cards (Background/Sprite/Emotion share the same structure) */
+.sfxtrig-entry .inline-drawer-header {
+  align-items: center;
+}
+
+.sfxtrig-entry .text_pole {
+  min-height: 32px;
+}
+
+.sfxtrig-entry .sfxtrig-killSwitch {
+  cursor: pointer;
+}
+
+.sfxtrig-entry .sfxtrig-entry-id {
+  font-size: 0.8em;
+  opacity: 0.75;
+  margin-left: 8px;
+}
+
+.sfxtrig-entry .sfxtrig-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.sfxtrig-entry .sfxtrig-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sfxtrig-entry .sfxtrig-range input[type="range"] {
+  width: 100%;
+}
+
+.sfxtrig-entry .sfxtrig-range .sfxtrig-range-val {
+  min-width: 48px;
+  text-align: right;
+  opacity: 0.9;
+}
+
+/* Make top grids feel closer to ST controls */
+.sfxtrig-grid .text_pole,
+.sfxtrig-grid .sfxtrig-input {
+  min-height: 32px;
+}
+
+/* Floating fallback panel */
+.sfxtrig-floating {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  width: min(980px, calc(100vw - 28px));
+  max-height: 70vh;
+  overflow: auto;
+  z-index: 9999;
+  border: 1px solid var(--SmartThemeBorderColor);
+  border-radius: 12px;
+  background: var(--SmartThemeBlurTintColor, var(--SmartThemeChatPanelColor, var(--SmartThemeBodyColor, rgba(12, 12, 12, 0.94))));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+
+
+/* --- TTS WebUI Adapter styles (merged) --- */
+.voice_preview {
+    margin: 0.25rem 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.voice_preview .voice_name {
+    text-align: left;
+    flex: 1;
+}
+
+.voice_preview .voice_lang {
+    width: 4rem;
+    text-align: left;
+}
+
+.voice_preview .fa-play {
+    cursor: pointer;
+}
+
+.tts-button {
+    margin: 0;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    opacity: 0.7;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.tts-button:hover {
+    opacity: 1;
+}
+
+.tts_block {
+    display: flex;
+    align-items: baseline;
+    column-gap: 5px;
+    flex-wrap: wrap;
+}
+
+.tts_custom_voices {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.novel_tts_hints {
+    font-size: calc(0.9 * var(--mainFontSize));
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+
+
+/* AutoPilot button near Send */
+#dop_autopilot_btn{margin-right:10px;}
+#dop_autopilot_btn.dop-autopilot-active{color:var(--accent-color, #6cf);filter:drop-shadow(0 0 6px rgba(120,200,255,0.35));}
+
+
+/* DOP UI alignment */
+.dop-drawer{margin-bottom:10px;}
+.dop-drawer .inline-drawer-content{padding-top:8px;}
+.sfxtrig-grid .text_pole{width:100%;}
+.margin0{margin:0!important;}
+
+/* -------------------------
+   Background Packs (scene)
+   ------------------------- */
+
+.sfxtrig-bg-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sfxtrig-bg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  /* Match SillyTavern dark UI cards; remain readable in light themes */
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.12));
+  /* Opaque enough so the current chat background doesn't "bleed" through and look like a full-size preview */
+  background: transparent;
+  background-color: transparent;
+  color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+}
+
+/* Compact BG item layout (BG + Overlay) */
+.sfxtrig-bg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sfxtrig-bg-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sfxtrig-bg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sfxtrig-bg-row-tight {
+  gap: 8px;
+}
+
+.sfxtrig-bg-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.sfxtrig-bg-field-label {
+  opacity: 0.8;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.sfxtrig-bg-field .text_pole {
+  min-width: 170px;
+}
+
+.sfxtrig-bg-overlaylabel {
+  min-width: 260px;
+  flex: 1;
+}
+
+/* Keep action buttons compact */
+.sfxtrig-bg-actions .menu_button {
+  padding: 4px 10px;
+}
+
+@media (max-width: 900px) {
+  .sfxtrig-bg-toprow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sfxtrig-bg-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ---- BG selection modal (dark theme friendly) ---- */
+.sfxtrig-bg-modal.popup {
+  padding: 0;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.12));
+  /* Use the same dark surface as ST dialogs */
+  background: var(--SmartThemeBodyColor, rgba(12, 12, 12, 0.96));
+  color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+  border-radius: 12px;
+  max-width: min(1100px, 92vw);
+}
+
+.sfxtrig-bg-modal .popup-body {
+  padding: 14px;
+  background: rgba(12, 12, 12, 0.96);
+  color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+}
+
+.sfxtrig-bg-modal .text_pole {
+  background: var(--SmartThemeBodyColor, rgba(0,0,0,0.35));
+  color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.12));
+}
+
+.sfxtrig-bg-modal .sfxtrig-bg-modal-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 14px;
+  min-height: min(70vh, 760px);
+}
+
+.sfxtrig-bg-modal .sfxtrig-bg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 10px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.sfxtrig-bg-modal .sfxtrig-bg-grid-item {
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.12));
+  border-radius: 10px;
+  padding: 8px;
+  background: var(--SmartThemeBlurTintColor, rgba(0,0,0,0.55));
+}
+
+.sfxtrig-bg-modal .sfxtrig-bg-grid-thumb {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.12));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Row thumbnail (in pack list) */
+.sfxtrig-bg-thumbwrap {
+  width: 110px;
+  height: 62px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--SmartThemeBorderColor, #333);
+}
+
+/* Two thumbs: BG + overlay */
+.sfxtrig-bg-thumbgroup{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+/* Sprite pack items reuse BG item classes but need a vertical under-thumb layout */
+.sfxtrig-sp-item .sfxtrig-bg-thumbgroup{
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sfxtrig-sp-item .sfxtrig-sp-underthumb{
+  width: 110px; /* match thumbnail width */
+}
+
+.sfxtrig-sp-item .sfxtrig-sp-return{
+  width: 110px;
+  min-width: 110px;
+  box-sizing: border-box;
+}
+
+.sfxtrig-bg-thumb {
+  /* Use !important to win over SillyTavern's global img rules */
+  width: 110px !important;
+  height: 62px !important;
+  display: block;
+  object-fit: cover;
+}
+
+/* Collapsible pack body wrapper (keeps content readable over any active chat background) */
+.sfxtrig-bg-pack-body{
+  padding: 8px;
+  border-radius: 10px;
+  /* More opaque so the current chat background doesn't look like gigantic thumbnails */
+  background: rgba(0,0,0,0.78);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.sfxtrig-bg-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sfxtrig-bg-label {
+  font-size: 0.92em;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfxtrig-bg-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sfxtrig-bg-actions .menu_button {
+  padding: 4px 10px;
+}
+
+.sfxtrig-bg-addrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* -------------------------
+   Modal (Pack Builder)
+   ------------------------- */
+
+.sfxtrig-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.sfxtrig-modal {
+  width: min(1100px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--SmartThemeBorderColor, #444);
+  /* Match ST dark popups regardless of theme variable differences */
+  background: rgba(12, 12, 12, 0.96);
+  color: var(--SmartThemeTextColor, #e8e8e8);
+}
+
+.sfxtrig-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sfxtrig-modal-title {
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.sfxtrig-modal-body {
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.sfxtrig-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .sfxtrig-modal-grid { grid-template-columns: 1fr; }
+}
+
+.sfxtrig-bg-select-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.sfxtrig-bg-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.sfxtrig-bg-select-card {
+  border: 1px solid var(--SmartThemeBorderColor, #333);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.35);
+}
+
+.sfxtrig-bg-select-card:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.sfxtrig-bg-select-card img {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--SmartThemeBorderColor, #333);
+}
+
+.sfxtrig-bg-select-card .sfxtrig-bg-select-label {
+  font-size: 0.92em;
+  opacity: 0.95;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfxtrig-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* BG Import (UI Mode) */
+.sfxtrig-bg-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+.sfxtrig-bg-select-card{
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  user-select:none;
+  background:rgba(0,0,0,0.25);
+}
+.sfxtrig-bg-select-card:hover{
+  border-color:rgba(255,255,255,0.24);
+}
+.sfxtrig-bg-select-card.selected{
+  outline:2px solid var(--SmartThemeAccentColor,#5ad);
+  border-color:transparent;
+}
+.sfxtrig-bg-select-thumb{
+  height:90px;
+  background-size:cover;
+  background-position:center;
+}
+.sfxtrig-bg-select-meta{
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.sfxtrig-bg-select-title{
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sfxtrig-bg-select-sub{
+  font-size:11px;
+  opacity:0.7;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+
+
+/* === BG Pack rows – dark theme readability === */
+.sfxtrig-bg-item,
+.sfxtrig-bg-entry,
+.sfxtrig-bg-card {
+    background: var(--SmartThemeBodyColor, rgba(12, 12, 12, 0.94));
+    color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.12));
+}
+
+/* Some wrappers use a row container */
+.sfxtrig-bg-items,
+.sfxtrig-bg-grid {
+    background: transparent;
+}
+
+/* Inputs inside BG cards (the light boxes in the UI) */
+.sfxtrig-bg-item input,
+.sfxtrig-bg-item textarea,
+.sfxtrig-bg-item select,
+.sfxtrig-bg-entry input,
+.sfxtrig-bg-entry textarea,
+.sfxtrig-bg-entry select,
+.sfxtrig-bg-card input,
+.sfxtrig-bg-card textarea,
+.sfxtrig-bg-card select {
+    background: rgba(0,0,0,0.35);
+    color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.18));
+}
+
+/* Placeholder readability */
+.sfxtrig-bg-item input::placeholder,
+.sfxtrig-bg-item textarea::placeholder,
+.sfxtrig-bg-entry input::placeholder,
+.sfxtrig-bg-entry textarea::placeholder,
+.sfxtrig-bg-card input::placeholder,
+.sfxtrig-bg-card textarea::placeholder {
+    color: rgba(230,230,230,0.55);
+}
+
+/* Buttons / tool icons inside BG rows */
+.sfxtrig-bg-actions button,
+.sfxtrig-bg-item button,
+.sfxtrig-bg-entry button,
+.sfxtrig-bg-card button {
+    background: rgba(0,0,0,0.25);
+    color: var(--SmartThemeBodyTextColor, var(--SmartThemeTextColor, #e6e6e6));
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.18));
+}
+
+.sfxtrig-bg-actions button:hover,
+.sfxtrig-bg-item button:hover,
+.sfxtrig-bg-entry button:hover,
+.sfxtrig-bg-card button:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Thumbnail wrapper safety */
+.sfxtrig-bg-thumbwrap {
+    width: 120px;
+    height: 68px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #000;
+}
+.sfxtrig-bg-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* --- Hotfix: ensure BG items inherit SillyTavern theme (avoid light/cream cards) --- */
+#extensions_settings .sfxtrig-bg-item,
+#extensions_settings .sfxtrig-bg-entry,
+#extensions_settings .sfxtrig-bg-card {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* BG selection modal cards */
+#extensions_settings .sfxtrig-bg-select-card {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,0.14));
+  border-radius: 12px;
+}
+
+
+/* Custom Sprite Libraries */
+.sfxtrig-lib-row{display:flex;gap:10px;align-items:center;}
+.sfxtrig-lib-label{min-width:140px;opacity:0.9;}
+.sfxtrig-lib-controls .menu_button{min-width:32px;text-align:center;}
